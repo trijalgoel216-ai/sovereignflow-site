@@ -3,9 +3,78 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Trijal Goel | SovereignFlow AI - Reliable n8n &amp; API Automation</title>
-<meta name="description" content="SovereignFlow AI builds and tests n8n and API automations that catch duplicates, silent failures, and missed leads. Seven recorded sample-data walkthroughs, fixed scope, full handover.">
+<title>Trijal Goel | SovereignFlow AI - Stop Duplicates, Silent Failures &amp; Missed Leads</title>
+<meta name="description" content="SovereignFlow AI builds and hardens n8n and API workflows that catch duplicates, silent failures, and missed leads. 7 recorded sample-data walkthroughs. Fixed scope $450-$950, 3-5 days, full handover.">
 <meta name="theme-color" content="#0b0f14">
+<link rel="canonical" href="https://getsovereignflow.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SovereignFlow AI ? Catch Duplicates, Silent Failures &amp; Missed Leads">
+<meta property="og:description" content="Money-leak-first n8n and API workflow builds. 7 recorded sample-data walkthroughs. Fixed scope $450-$950 ? 3-5 days ? full handover.">
+<meta property="og:url" content="https://getsovereignflow.com/">
+<meta property="og:image" content="https://getsovereignflow.com/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SovereignFlow AI ? Catch Duplicates, Silent Failures &amp; Missed Leads">
+<meta name="twitter:description" content="Money-leak-first n8n and API workflow builds. 7 recorded sample-data walkthroughs. Fixed scope $450-$950 ? 3-5 days.">
+<meta name="twitter:image" content="https://getsovereignflow.com/assets/og-card.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://getsovereignflow.com/#person",
+      "name": "Trijal Goel",
+      "email": "mailto:trijalgoel@getsovereignflow.com",
+      "url": "https://getsovereignflow.com/",
+      "sameAs": [
+        "https://www.linkedin.com/in/trijalgoel",
+        "https://github.com/trijalgoel216-ai",
+        "https://www.youtube.com/@SovereignFlowAI"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://getsovereignflow.com/#org",
+      "name": "SovereignFlow AI",
+      "url": "https://getsovereignflow.com/",
+      "email": "mailto:trijalgoel@getsovereignflow.com",
+      "founder": {"@id": "https://getsovereignflow.com/#person"},
+      "sameAs": [
+        "https://www.linkedin.com/in/trijalgoel",
+        "https://github.com/trijalgoel216-ai",
+        "https://www.youtube.com/@SovereignFlowAI"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://getsovereignflow.com/#website",
+      "url": "https://getsovereignflow.com/",
+      "name": "SovereignFlow AI",
+      "publisher": {"@id": "https://getsovereignflow.com/#org"}
+    },
+    {
+      "@type": "Service",
+      "@id": "https://getsovereignflow.com/#service",
+      "name": "n8n Workflow Debugging, Fix & Build",
+      "provider": {"@id": "https://getsovereignflow.com/#org"},
+      "serviceType": "Workflow automation debugging and implementation",
+      "areaServed": "Worldwide",
+      "url": "https://getsovereignflow.com/",
+      "offers": [
+        {"@type":"Offer","name":"Diagnostic Audit","price":"250","priceCurrency":"USD","description":"Read-only workflow review with root-cause failure map and exact build quote. 100% credited toward build if booked within 14 days."},
+        {"@type":"Offer","name":"Single Workflow Fix or Build","price":"450","priceCurrency":"USD","priceSpecification":{"@type":"PriceSpecification","minPrice":"450","maxPrice":"950","priceCurrency":"USD"},"description":"One end-to-end workflow built or hardened with deduplication, schema checks, retries, error alerts, stress-test report, handover, and 7-day scoped defect fix window."},
+        {"@type":"Offer","name":"Care Plan","price":"400","priceCurrency":"USD","description":"Monthly monitoring, API break fixes, and priority workflow expansion. Cancel anytime; scoped monthly in writing."}
+      ]
+    }
+  ]
+}
+</script>
+</head>
 <style>
   :root {
     --bg: #0b0f14;
@@ -214,8 +283,26 @@
     .contact-box { padding: 22px; }
     .zoom-hint { opacity: 1; }
   }
+
+  .pricing-anchor { margin: -8px 0 24px; padding: 10px 14px; max-width: 920px; background: rgba(63,185,80,0.08); border: 1px solid rgba(63,185,80,0.28); border-radius: 8px; color: #cfe9d4; font-size: 14px; line-height: 1.55; }
+  .pricing-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap:18px; align-items:stretch; }
+  .price-card { background: var(--panel); border:1px solid var(--border); border-radius:12px; padding:22px; display:flex; flex-direction:column; min-width:0; }
+  .price-card.popular { border-color: rgba(63,185,80,0.7); box-shadow: 0 0 0 1px rgba(63,185,80,0.25) inset; }
+  .price-top { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; margin-bottom:10px; }
+  .price-tier { margin:0; font-size:13px; color:var(--muted); text-transform:uppercase; letter-spacing:.8px; font-weight:700; }
+  .popular-badge { display:inline-block; padding:4px 9px; border-radius:999px; background:rgba(63,185,80,0.14); color:var(--green); border:1px solid rgba(63,185,80,0.35); font-size:11px; font-weight:700; white-space:nowrap; }
+  .price-amount { margin:0 0 4px; font-size:28px; line-height:1.15; font-weight:750; color:var(--text); }
+  .price-time { margin:0 0 14px; color:var(--muted); font-size:13px; }
+  .price-list { margin:0; padding-left:18px; color:var(--text-soft); display:grid; gap:8px; font-size:14px; }
+  .price-footnote { margin:18px 0 0; color:var(--muted); font-size:13px; }
+  .faq-list { display:grid; gap:12px; }
+  .faq-item { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:0; }
+  .faq-item summary { cursor:pointer; padding:16px 18px; font-weight:650; color:var(--text); list-style:none; }
+  .faq-item summary::-webkit-details-marker { display:none; }
+  .faq-item summary::after { content:"+"; float:right; color:var(--green); font-weight:700; }
+  .faq-item[open] summary::after { content:"-"; }
+  .faq-item p { margin:0; padding:0 18px 16px; color:var(--text-soft); font-size:14px; }
 </style>
-</head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
@@ -230,8 +317,9 @@
     </a>
     <nav class="site-nav" aria-label="Primary">
       <a href="#proof">Proof library</a>
+      <a href="#pricing">Pricing</a>
       <a href="#process">How I work</a>
-      <a href="#standards">Standards</a>
+      <a href="#faq">FAQ</a>
       <a class="nav-cta" href="#contact">Email</a>
     </nav>
   </div>
@@ -241,8 +329,11 @@
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="wrap">
       <p class="eyebrow">Trijal Goel | SovereignFlow AI</p>
-      <h1 id="hero-title">Workflows that catch duplicates, silent failures, and missed leads before they cost you revenue.</h1>
-      <p class="hero-lede">I build and test n8n and API automations on sample data first. You see the exact failure each workflow prevents, the proof output, and the fixed scope before any money moves.</p>
+      <h1 id="hero-title">Stop duplicate leads, silent missed calls, and double-posted invoices before they leak revenue.</h1>
+      <p class="hero-lede">When a workflow drops records, retries twice, or misses an urgent call, the cost shows up as lost bookings, chargebacks, and manual cleanup. I build and harden n8n and API workflows on sample data first, so you see the exact failure prevented, the proof output, and the fixed scope before any money moves.</p>
+      <!-- PRICING_ANCHOR_START -->
+      <p class="pricing-anchor">Fixed scope: $250 Diagnostic Audit (100% credited) ? $450-$950 Single Workflow Build (3-5 days) ? $400/mo Care Plan</p>
+      <!-- PRICING_ANCHOR_END -->
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&amp;to=trijalgoel@getsovereignflow.com&amp;su=Workflow%20scope%20request" target="_blank" rel="noopener noreferrer">Open in Gmail</a>
         <button class="btn copy-email" type="button" data-copy-email="trijalgoel@getsovereignflow.com"><span class="copy-label" aria-live="polite">Copy email</span></button>
@@ -525,6 +616,43 @@
     </div>
   </section>
 
+
+  <section id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Transparent Fixed Pricing</p>
+        <h2 id="pricing-title">Fixed scope. Clear deliverables. No lock-in.</h2>
+        <p>Start with one workflow. See the failure map, the fixed price, and the acceptance checks before any money moves.</p>
+      </div>
+      <!-- PRICING_SECTION_START -->
+      <div class="pricing-grid">
+        <article class="price-card"><div class="price-top"><p class="price-tier">Tier 1</p></div><h3 class="price-amount">$250 fixed</h3><p class="price-time">Diagnostic Audit ? 48 hours</p><ul class="price-list"><li>Read-only review of one broken or fragile workflow.</li><li>You receive a root-cause failure map, priority fix list, and exact build quote.</li><li>100% credited toward your build if booked within 14 days (opt out after audit with zero lock-in).</li></ul></article>
+        <article class="price-card popular"><div class="price-top"><p class="price-tier">Tier 2</p><span class="popular-badge">Most Popular</span></div><h3 class="price-amount">$450-$950 fixed</h3><p class="price-time">Single Workflow Fix or Build ? 3-5 days</p><ul class="price-list"><li>One end-to-end workflow built or hardened with deduplication, schema checks, retries, and error alerts.</li><li>Includes synthetic stress-test report, secret-free JSON handover, 1-page runbook, walkthrough video, and 7-day scoped defect fix window.</li><li>Fixed scope approved in writing before build starts.</li></ul></article>
+        <article class="price-card"><div class="price-top"><p class="price-tier">Tier 3</p></div><h3 class="price-amount">$400/mo Care</h3><p class="price-time">Care Plan &amp; Agency Capacity ? $950-$1,800/mo Growth</p><ul class="price-list"><li>Ongoing error monitoring, API break fixes, and priority workflow expansion for ops teams and white-label agencies.</li><li>Cancel anytime; scoped monthly in writing.</li><li>Monthly health check and response window agreed in advance.</li></ul></article>
+      </div>
+      <p class="price-footnote">Narrow 1-2 node webhook or Sheets repair? Small micro-fixes start at $250 flat after a brief scope review.</p>
+      <!-- PRICING_SECTION_END -->
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Questions &amp; Risk Reversal</p>
+        <h2 id="faq-title">Clear answers before you commit</h2>
+        <p>Plain answers about ownership, data handling, payments, and what these demos do and do not prove.</p>
+      </div>
+      <!-- FAQ_SECTION_START -->
+      <div class="faq-list">
+        <details class="faq-item"><summary>Do I own the workflow and code?</summary><p>Yes. On approval you receive the full secret-free n8n JSON export, runbook, and credentials checklist. No lock-in.</p></details>
+        <details class="faq-item"><summary>How do you handle credentials and sensitive data?</summary><p>Builds start on sample data. Live access uses least-privilege OAuth/API keys, and secrets stay in your credentials manager, never hardcoded in workflow JSON.</p></details>
+        <details class="faq-item"><summary>What happens if an API changes or breaks later?</summary><p>A 7-day scoped defect fix window is included for the agreed scope. The optional $400/mo Care Plan covers ongoing monitoring and API-change updates.</p></details>
+        <details class="faq-item"><summary>Why are these sample-data prototypes instead of client logos?</summary><p>These are honest working prototypes run on sample edge cases. No client names, no invented testimonials, and no production claims are used.</p></details>
+        <details class="faq-item"><summary>How do payments, milestones, and time zones work?</summary><p>Remote from India (IST) with scheduled US/UK/CA/EU overlap. Milestone billing or platform escrow is welcome. Fixed scope is approved in writing before any payment.</p></details>
+      </div>
+      <!-- FAQ_SECTION_END -->
+    </div>
+  </section>
   <section id="contact" aria-labelledby="contact-title">
     <div class="wrap">
       <div class="contact-box">
