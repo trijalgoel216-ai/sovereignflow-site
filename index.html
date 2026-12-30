@@ -14,13 +14,13 @@
 <meta property="og:title" content="SovereignFlow AI | Catch Duplicates, Silent Failures &amp; Missed Leads">
 <meta property="og:description" content="Money-leak-first n8n and API workflow builds. Recorded sample-data walkthroughs. Fixed scope $450-$950 | 3-5 days | full handover.">
 <meta property="og:url" content="https://getsovereignflow.com/">
-<meta property="og:image" content="https://getsovereignflow.com/assets/og-card.png">
+<meta property="og:image" content="https://getsovereignflow.com/assets/og-card.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SovereignFlow AI | Catch Duplicates, Silent Failures &amp; Missed Leads">
 <meta name="twitter:description" content="Money-leak-first n8n and API workflow builds. Recorded sample-data walkthroughs. Fixed scope $450-$950 | 3-5 days.">
-<meta name="twitter:image" content="https://getsovereignflow.com/assets/og-card.png">
+<meta name="twitter:image" content="https://getsovereignflow.com/assets/og-card.png?v=2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -237,7 +237,8 @@
   .process-note { margin: 22px 0 0; color: var(--muted); font-size: 13.5px; max-width: 860px; }
   .process-note strong { color: var(--text-soft); }
 
-  .standards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .standards-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .proof-beyond-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .standard { background: var(--panel); padding: 18px 18px 20px; }
   .standard h3 { display: flex; align-items: center; gap: 9px; margin: 0 0 6px; font-size: 14.5px; }
   .standard h3::before { content: ""; width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: var(--green); }
@@ -569,7 +570,7 @@
         <li class="step">
           <span class="step-num">STEP 02</span>
           <h3>Tested build with error handling and retries</h3>
-          <p>I build in n8n, test on sample cases and then your test data, and add deduplication, retries with backoff, error alerts, and schema checks. You see the run output before sign-off.</p>
+          <p>I build in n8n, Make, Python, or custom APIs, test on sample cases and then your test data, and add deduplication, retries with backoff, error alerts, and schema checks. You see the run output before sign-off.</p>
         </li>
         <li class="step">
           <span class="step-num">STEP 03</span>
@@ -666,7 +667,7 @@
         <h2 id="proof-beyond-title">Verify the work before you commit</h2>
         <p>Walkthrough videos show the happy path. These checks show how the build behaves when inputs break, retries fire, or requirements change.</p>
       </div>
-      <div class="standards-grid">
+      <div class="proof-beyond-grid standards-grid">
         <div class="standard">
           <h3>Verified Unhappy-Path Stress Checks</h3>
           <p>Synthetic sample-data contract harness: 18/18 PASS (2026-12-30). Covers duplicate replay (idempotency), missing required fields, malformed JSON/email/phone/date, negative/oversized amounts, 429/5xx retry classification, 422 mismatch routing, and XSS-safe sanitization. No live APIs, no client data.</p>
@@ -696,7 +697,7 @@
         <div>
           <p class="eyebrow">Start with one workflow</p>
           <h2 id="contact-title">Send one workflow and the failure you want caught</h2>
-          <p>You get a fixed scope, price, timeline, and acceptance criteria in return. If the fit is wrong, I will say so before you spend anything.</p>
+          <p>You get a fixed scope, price, timeline, and acceptance criteria in return. For custom or unfamiliar APIs, I prototype the core path in a sandbox first and quote exact scope before you spend anything.</p>
         </div>
         <div class="contact-cta">
           <div class="contact-actions">
