@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trijal Goel | SovereignFlow AI - Reliable n8n &amp; API Automation</title>
+<meta name="description" content="SovereignFlow AI builds and tests n8n and API automations that catch duplicates, silent failures, and missed leads. Seven recorded sample-data walkthroughs, fixed scope, full handover.">
+<meta name="theme-color" content="#0b0f14">
+<style>
+  :root {
+    --bg: #0b0f14;
+    --bg-elev: #0f151d;
+    --panel: #121922;
+    --panel-2: #17202b;
+    --border: #26303d;
+    --border-strong: #344252;
+    --text: #e6edf3;
+    --text-soft: #c2cedb;
+    --muted: #94a3b3;
+    --green: #3fb950;
+    --green-ink: #0b1a10;
+    --accent: #6cb6ff;
+    --mono: "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+    --sans: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--accent); }
+  a:hover { color: #9bceff; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: #1f6feb; color: #fff; }
+  .skip-link {
+    position: absolute; left: 12px; top: -60px; z-index: 20;
+    background: var(--green); color: var(--green-ink);
+    padding: 8px 12px; border-radius: 6px; font-weight: 700; text-decoration: none;
+  }
+  .skip-link:focus { top: 12px; }
+  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+
+  .site-header { border-bottom: 1px solid var(--border); background: var(--bg); }
+  .header-inner {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 16px 28px; padding: 18px 0;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+  .brand-mark {
+    width: 40px; height: 40px; flex: 0 0 40px; display: grid; place-items: center;
+    background: var(--green); color: var(--green-ink); border-radius: 9px;
+    font: 800 15px/1 var(--mono); letter-spacing: 0.5px;
+  }
+  .brand-name { display: block; font-size: 16px; font-weight: 700; letter-spacing: 0.1px; }
+  .brand-sub { display: block; color: var(--muted); font-size: 12.5px; line-height: 1.35; }
+  .site-nav { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; }
+  .site-nav a { color: var(--text-soft); text-decoration: none; font-size: 14px; padding: 4px 0; border-bottom: 1px solid transparent; }
+  .site-nav a:hover { color: var(--text); border-bottom-color: var(--green); }
+  .site-nav a.nav-cta { color: var(--green); font-weight: 600; }
+
+  .hero { padding: 72px 0 48px; }
+  .eyebrow {
+    margin: 0 0 14px; color: var(--green); font-size: 12.5px; font-weight: 700;
+    letter-spacing: 1.2px; text-transform: uppercase;
+  }
+  h1 { margin: 0 0 20px; max-width: 940px; font-size: clamp(2rem, 4.6vw, 3.3rem); line-height: 1.1; letter-spacing: -0.02em; font-weight: 750; }
+  .hero-lede { margin: 0 0 28px; max-width: 760px; font-size: clamp(1rem, 1.5vw, 1.13rem); color: var(--text-soft); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 18px; border-radius: 8px; border: 1px solid var(--border-strong);
+    background: var(--panel-2); color: var(--text); text-decoration: none;
+    font: 600 14.5px/1.2 var(--sans); cursor: pointer;
+  }
+  .btn:hover { background: #1e2936; color: var(--text); border-color: #46576b; }
+  .btn-primary { background: var(--green); border-color: var(--green); color: var(--green-ink); }
+  .btn-primary:hover { background: #4cc55e; border-color: #4cc55e; color: var(--green-ink); }
+  .hero-facts {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1px; margin: 0; padding: 0; list-style: none;
+    background: var(--border); border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+  }
+  .hero-facts li { background: var(--panel); padding: 14px 16px; font-size: 13.5px; color: var(--text-soft); }
+  .hero-facts strong { display: block; color: var(--text); font-size: 13px; letter-spacing: 0.2px; margin-bottom: 2px; }
+  .honesty-note {
+    margin: 20px 0 0; padding: 12px 14px; max-width: 820px;
+    background: var(--bg-elev); border: 1px solid var(--border); border-left: 3px solid var(--green);
+    border-radius: 0 8px 8px 0; color: var(--muted); font-size: 13.5px;
+  }
+  .honesty-note strong { color: var(--text-soft); }
+
+  section { padding: 56px 0; border-top: 1px solid var(--border); }
+  .section-head { max-width: 780px; margin-bottom: 28px; }
+  .section-head h2 { margin: 0 0 10px; font-size: clamp(1.55rem, 2.6vw, 2.05rem); line-height: 1.2; letter-spacing: -0.01em; }
+  .section-head p { margin: 0; color: var(--muted); }
+
+  .proof-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+  .proof-card {
+    display: flex; flex-direction: column; min-width: 0;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+  }
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .card-num { font: 700 12px/1 var(--mono); color: var(--green); letter-spacing: 0.6px; }
+  .card-tag { font-size: 11.5px; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  .proof-card h3 { margin: 0 0 14px; font-size: 18.5px; line-height: 1.3; }
+  .card-type { margin: -8px 0 14px; color: var(--muted); font-size: 12.5px; font-family: var(--mono); }
+  .card-facts { margin: 0 0 16px; display: grid; gap: 11px; }
+  .card-facts div { margin: 0; }
+  .card-facts dt { margin: 0 0 2px; font-size: 11px; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase; color: var(--muted); }
+  .card-facts dd { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-soft); }
+  .proof-shot {
+    position: relative; display: block; width: 100%; padding: 0; margin: 0 0 12px;
+    background: #0a0e13; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; cursor: zoom-in;
+  }
+  .proof-shot:hover { border-color: var(--border-strong); }
+  .proof-shot img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .zoom-hint {
+    position: absolute; right: 8px; bottom: 8px; padding: 4px 8px; border-radius: 5px;
+    background: rgba(11, 15, 20, 0.9); border: 1px solid var(--border-strong);
+    color: var(--text-soft); font-size: 11.5px; opacity: 0.92; transition: opacity 0.15s ease;
+  }
+  .proof-shot:hover .zoom-hint, .proof-shot:focus-visible .zoom-hint { opacity: 1; }
+  .video-slot {
+    display: flex; align-items: center; gap: 12px; min-height: 74px;
+    padding: 12px 14px; margin-bottom: 12px; border-radius: 8px;
+    background: var(--bg-elev); border: 1px solid var(--border);
+  }
+  .video-slot.is-embed { padding: 0; overflow: hidden; display: block; background: #000; }
+  .video-slot iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+  .play-mark {
+    flex: 0 0 34px; width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid var(--green); background: var(--panel-2); position: relative;
+  }
+  .play-mark::after {
+    content: ""; position: absolute; left: 13px; top: 11px;
+    border-style: solid; border-width: 6px 0 6px 9px; border-color: transparent transparent transparent var(--green);
+  }
+  .video-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .video-copy strong { font-size: 13.5px; font-weight: 600; color: var(--text); }
+  .video-copy span { font-size: 12px; color: var(--muted); }
+  .video-copy code {
+    font: 12px/1.4 var(--mono); color: #9ad1ff; overflow-wrap: anywhere;
+  }
+  .result {
+    margin: auto 0 0; padding-top: 12px; border-top: 1px solid var(--border);
+    color: var(--text-soft); font-size: 12.5px; line-height: 1.5;
+  }
+  .result span { display: block; margin-bottom: 3px; color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase; }
+
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+  .step {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 22px 20px;
+  }
+  .step-num { display: inline-block; margin-bottom: 12px; font: 700 12px/1 var(--mono); color: var(--green); letter-spacing: 0.8px; }
+  .step h3 { margin: 0 0 8px; font-size: 17px; line-height: 1.35; }
+  .step p { margin: 0; color: var(--text-soft); font-size: 14px; }
+  .process-note { margin: 22px 0 0; color: var(--muted); font-size: 13.5px; max-width: 860px; }
+  .process-note strong { color: var(--text-soft); }
+
+  .standards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .standard { background: var(--panel); padding: 18px 18px 20px; }
+  .standard h3 { display: flex; align-items: center; gap: 9px; margin: 0 0 6px; font-size: 14.5px; }
+  .standard h3::before { content: ""; width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: var(--green); }
+  .standard p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+
+  .contact-box {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px;
+    padding: 30px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+  }
+  .contact-box h2 { margin: 0 0 8px; font-size: clamp(1.4rem, 2.4vw, 1.85rem); }
+  .contact-box p { margin: 0; max-width: 580px; color: var(--text-soft); font-size: 14.5px; }
+  .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .site-footer { border-top: 1px solid var(--border); padding: 26px 0 34px; color: var(--muted); font-size: 13px; }
+  .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
+  .footer-inner p { margin: 0; }
+  .footer-inner a { color: var(--text-soft); text-decoration: none; }
+  .footer-inner a:hover { color: var(--text); text-decoration: underline; }
+  .footer-fine { width: 100%; color: #74818f; font-size: 12px; }
+
+  dialog.lightbox {
+    width: min(1100px, 94vw); max-height: 92vh; padding: 0; margin: auto;
+    background: var(--panel); color: var(--text); border: 1px solid var(--border-strong); border-radius: 12px;
+  }
+  dialog.lightbox::backdrop { background: rgba(3, 5, 8, 0.82); }
+  .lightbox-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--border); }
+  .lightbox-bar p { margin: 0; font-size: 13px; color: var(--text-soft); }
+  .lightbox-close { background: var(--panel-2); color: var(--text); border: 1px solid var(--border-strong); border-radius: 6px; padding: 6px 10px; font: 600 12.5px/1 var(--sans); cursor: pointer; }
+  .lightbox-close:hover { background: #1e2936; }
+  .lightbox img { width: 100%; height: auto; max-height: calc(92vh - 52px); object-fit: contain; background: #0a0e13; }
+
+  @media (max-width: 720px) {
+    .wrap { width: min(1120px, 100% - 28px); }
+    .header-inner { padding: 14px 0; }
+    .site-nav { gap: 4px 14px; }
+    .hero { padding: 44px 0 34px; }
+    section { padding: 42px 0; }
+    .proof-card { padding: 16px; }
+    .contact-box { padding: 22px; }
+    .zoom-hint { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Trijal Goel | SovereignFlow AI home">
+      <span class="brand-mark" aria-hidden="true">SF</span>
+      <span>
+        <span class="brand-name">Trijal Goel | SovereignFlow AI</span>
+        <span class="brand-sub">Reliable n8n &amp; API Automation</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#proof">Proof library</a>
+      <a href="#process">How I work</a>
+      <a href="#standards">Standards</a>
+      <a class="nav-cta" href="#contact">Email</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="eyebrow">Trijal Goel | SovereignFlow AI</p>
+      <h1 id="hero-title">Workflows that catch duplicates, silent failures, and missed leads before they cost you revenue.</h1>
+      <p class="hero-lede">I build and test n8n and API automations on sample data first. You see the exact failure each workflow prevents, the proof output, and the fixed scope before any money moves.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#proof">View the proof library</a>
+        <a class="btn" href="mailto:trijalgoel216@gmail.com?subject=Workflow%20scope%20request">Email Trijal</a>
+      </div>
+      <ul class="hero-facts" aria-label="Key facts">
+        <li><strong>7 recorded builds</strong>Real n8n runs on sample inputs.</li>
+        <li><strong>Fixed scope first</strong>Price, timeline, and acceptance checks in writing.</li>
+        <li><strong>Clean handover</strong>Full n8n JSON, docs, and walkthrough on approval.</li>
+      </ul>
+      <p class="honesty-note"><strong>Honest proof:</strong> every video and screenshot on this site is a working prototype tested on sample data. None of it is presented as a client deployment, and no client names or testimonials are used.</p>
+    </div>
+  </section>
+
+  <section id="proof" aria-labelledby="proof-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Proof Library</p>
+        <h2 id="proof-title">Seven workflows, each with the failure it prevents</h2>
+        <p>Each card shows the problem, the real failure mode, the recorded proof output, and an Unlisted YouTube walkthrough slot. Videos are labeled as sample-data walkthroughs.</p>
+      </div>
+
+      <div class="proof-grid">
+
+        <article class="proof-card">
+          <div class="card-top">
+            <span class="card-num">01 / 07</span>
+            <span class="card-tag">Sample-data walkthrough</span>
+          </div>
+          <h3>Playwright Audit Microservice</h3>
+          <p class="card-type">n8n + Docker + Playwright</p>
+          <dl class="card-facts">
+            <div>
+              <dt>Problem solved</dt>
+              <dd>Accepts an audit webhook, runs a real headless-browser check, formats one structured report, and logs the result.</dd>
+            </div>
+            <div>
+              <dt>Failure mode prevented</dt>
+              <dd>A browser scan that crashes or returns no usable record of heading, load time, or console errors.</dd>
+            </div>
+          </dl>
+          <button class="proof-shot" type="button" data-full="assets/playwright-audit-proof.png" data-caption="Playwright Audit Microservice - n8n audit output on a sample test page">
+            <img src="assets/playwright-audit-proof.png" alt="n8n output table for the Playwright Audit Microservice showing one sample page checked with status ok, h1 Hello world, and load time 2487.8 ms" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="zoom-hint">View full proof</span>
+          </button>
+          <div class="video-slot" data-video="playwright" data-placeholder="&lt;UNLISTED_YOUTUBE_LINK_PLAYWRIGHT_AUDIT&gt;" role="group" aria-label="Sample-data walkthrough video slot for Playwright Audit Microservice">
+            <span class="play-mark" aria-hidden="true"></span>
+            <span class="video-copy"><strong>Sample-data walkthrough</strong><span>Unlisted YouTube link placeholder:</span><code>&lt;UNLISTED_YOUTUBE_LINK_PLAYWRIGHT_AUDIT&gt;</code></span>
+          </div>
+          <p class="result"><span>Sample run</span>1 page checked, 2,487.8 ms load, h1 found, 0 console errors, 2 Compose services.</p>
+        </article>
+
+        <article class="proof-card">
+          <div class="card-top">
+            <span class="card-num">02 / 07</span>
+            <span class="card-tag">Sample-data walkthrough</span>
+          </div>
+          <h3>GTM Lead Capture Pipeline</h3>
+          <p class="card-type">n8n + webhook + Google Sheets</p>
+          <dl class="card-facts">
+            <div>
+              <dt>Problem solved</dt>
+              <dd>Captures inbound leads from a webhook or CSV, trims and normalizes fields, validates email format, and routes valid leads to a sheet.</dd>
+            </div>
+            <div>
+              <dt>Failure mode prevented</dt>
+              <dd>Malformed or unvalidated leads reaching outbound, where they bounce and waste sending reputation.</dd>
+            </div>
+          </dl>
+          <button class="proof-shot" type="button" data-full="assets/gtm-lead-capture-proof.png" data-caption="GTM Lead Capture Pipeline - n8n valid-lead output for ten sample rows">
+            <img src="assets/gtm-lead-capture-proof.png" alt="n8n output table for the GTM Lead Capture Pipeline showing ten sample leads with normalized email, source, valid flag, and new_lead status" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="zoom-hint">View full proof</span>
+          </button>
+          <div class="video-slot" data-video="gtm" data-placeholder="&lt;UNLISTED_YOUTUBE_LINK_GTM_LEAD_CAPTURE&gt;" role="group" aria-label="Sample-data walkthrough video slot for GTM Lead Capture Pipeline">
+            <span class="play-mark" aria-hidden="true"></span>
+            <span class="video-copy"><strong>Sample-data walkthrough</strong><span>Unlisted YouTube link placeholder:</span><code>&lt;UNLISTED_YOUTUBE_LINK_GTM_LEAD_CAPTURE&gt;</code></span>
+          </div>
+          <p class="result"><span>Sample run</span>10 input rows, 10 validated leads, 6 nodes, invalid emails routed to an anomaly log.</p>
+        </article>
+
+        <article class="proof-card">
+          <div class="card-top">
+            <span class="card-num">03 / 07</span>
+            <span class="card-tag">Sample-data walkthrough</span>
+          </div>
+          <h3>Missed Call Lead Follow-Up</h3>
+          <p class="card-type">n8n + AI qualification + calendar</p>
+          <dl class="card-facts">
+            <div>
+              <dt>Problem solved</dt>
+              <dd>Combines missed calls and form fills into one follow-up queue, scores intent, books urgent jobs, and queues the rest with a next step.</dd>
+            </div>
+            <div>
+              <dt>Failure mode prevented</dt>
+              <dd>The same lead calls and then submits the form, so two follow-ups go out while the urgent job waits.</dd>
+            </div>
+          </dl>
+          <button class="proof-shot" type="button" data-full="assets/missed-call-followup-proof.png" data-caption="Missed Call Lead Follow-Up - n8n follow-up queue on six sample leads">
+            <img src="assets/missed-call-followup-proof.png" alt="n8n output table for Missed Call Lead Follow-Up showing six sample leads with scores, tiers, duplicate blocks, and booked next steps" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="zoom-hint">View full proof</span>
+          </button>
+          <div class="video-slot" data-video="missedcall" data-placeholder="&lt;UNLISTED_YOUTUBE_LINK_MISSED_CALL_FOLLOW_UP&gt;" role="group" aria-label="Sample-data walkthrough video slot for Missed Call Lead Follow-Up">
+            <span class="play-mark" aria-hidden="true"></span>
+            <span class="video-copy"><strong>Sample-data walkthrough</strong><span>Unlisted YouTube link placeholder:</span><code>&lt;UNLISTED_YOUTUBE_LINK_MISSED_CALL_FOLLOW_UP&gt;</code></span>
+          </div>
+          <p class="result"><span>Sample run</span>6 sample leads, 2 duplicates blocked, 2 urgent jobs booked, one next step on every row.</p>
+        </article>
+
+        <article class="proof-card">
+          <div class="card-top">
+            <span class="card-num">04 / 07</span>
+            <span class="card-tag">Sample-data walkthrough</span>
+          </div>
+          <h3>Voice Call Triage to CRM</h3>
+          <p class="card-type">n8n + transcripts + CRM handoff</p>
+          <dl class="card-facts">
+            <div>
+              <dt>Problem solved</dt>
+              <dd>Reads call transcripts, detects French or English, classifies intent, pages on-call for emergencies, and links known callers to their existing deal.</dd>
+            </div>
+            <div>
+              <dt>Failure mode prevented</dt>
+              <dd>Urgent calls sit in the same queue as booking requests, nobody gets paged, and repeat callers create duplicate deals.</dd>
+            </div>
+          </dl>
+          <button class="proof-shot" type="button" data-full="assets/voice-call-triage-proof.png" data-caption="Voice Call Triage to CRM - n8n CRM handoff table on six sample transcripts">
+            <img src="assets/voice-call-triage-proof.png" alt="n8n output table for Voice Call Triage to CRM showing six sample callers with language, intent, priority, action, and CRM stage" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="zoom-hint">View full proof</span>
+          </button>
+          <div class="video-slot" data-video="voice" data-placeholder="&lt;UNLISTED_YOUTUBE_LINK_VOICE_CALL_TRIAGE&gt;" role="group" aria-label="Sample-data walkthrough video slot for Voice Call Triage to CRM">
+            <span class="play-mark" aria-hidden="true"></span>
+            <span class="video-copy"><strong>Sample-data walkthrough</strong><span>Unlisted YouTube link placeholder:</span><code>&lt;UNLISTED_YOUTUBE_LINK_VOICE_CALL_TRIAGE&gt;</code></span>
+          </div>
+          <p class="result"><span>Sample run</span>6 transcripts, FR/EN detected, emergency paged on-call, low-confidence sent to human review, known caller linked to deal D-2201.</p>
+        </article>
+
+        <article class="proof-card">
+          <div class="card-top">
+            <span class="card-num">05 / 07</span>
+            <span class="card-tag">Sample-data walkthrough</span>
+          </div>
+          <h3>Class Enrolment Automation</h3>
+          <p class="card-type">n8n prototype - logic rebuildable in Make</p>
+          <dl class="card-facts">
+            <div>
+              <dt>Problem solved</dt>
+              <dd>Sends one welcome and writes one Sheet row per paid student, then prepares 7-day and 24-hour reminders and Classroom invites on schedule.</dd>
+            </div>
+            <div>
+              <dt>Failure mode prevented</dt>
+              <dd>Instalment payment links fire a second welcome and duplicate row, or an unconnected mailbox blocks the sends.</dd>
+            </div>
+          </dl>
+          <button class="proof-shot" type="button" data-full="assets/class-enrolment-proof.png" data-caption="Class Enrolment Automation - n8n enrolment status table on sample events">
+            <img src="assets/class-enrolment-proof.png" alt="n8n output table for Class Enrolment Automation showing six sample students with welcome, reminder, and Classroom invite status" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="zoom-hint">View full proof</span>
+          </button>
+          <div class="video-slot" data-video="class" data-placeholder="&lt;UNLISTED_YOUTUBE_LINK_CLASS_ENROLMENT&gt;" role="group" aria-label="Sample-data walkthrough video slot for Class Enrolment Automation">
+            <span class="play-mark" aria-hidden="true"></span>
+            <span class="video-copy"><strong>Sample-data walkthrough</strong><span>Unlisted YouTube link placeholder:</span><code>&lt;UNLISTED_YOUTUBE_LINK_CLASS_ENROLMENT&gt;</code></span>
+          </div>
+          <p class="result"><span>Sample run</span>7 sample events, 2 duplicate instalments blocked, 3 paid students confirmed, 3 reminders and 2 Classroom invites prepared.</p>
+        </article>
+
+        <article class="proof-card">
+          <div class="card-top">
+            <span class="card-num">06 / 07</span>
+            <span class="card-tag">Sample-data walkthrough</span>
+          </div>
+          <h3>Invoice &amp; PDF Intake Triage</h3>
+          <p class="card-type">n8n + PDF text + PO checks</p>
+          <dl class="card-facts">
+            <div>
+              <dt>Problem solved</dt>
+              <dd>Reads invoice PDFs and a spreadsheet, extracts vendor, invoice, PO and total, checks the price against the PO, and blocks duplicates.</dd>
+            </div>
+            <div>
+              <dt>Failure mode prevented</dt>
+              <dd>An unreadable total or missing PDF stalls a payment run silently, or a duplicate invoice slips into the ledger.</dd>
+            </div>
+          </dl>
+          <button class="proof-shot" type="button" data-full="assets/invoice-pdf-intake-proof.png" data-caption="Invoice &amp; PDF Intake Triage - n8n invoice review queue on six sample items">
+            <img src="assets/invoice-pdf-intake-proof.png" alt="n8n output table for Invoice and PDF Intake Triage showing six sample invoices with vendor, total, PO, status, and action" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="zoom-hint">View full proof</span>
+          </button>
+          <div class="video-slot" data-video="invoice" data-placeholder="&lt;UNLISTED_YOUTUBE_LINK_INVOICE_PDF_INTAKE&gt;" role="group" aria-label="Sample-data walkthrough video slot for Invoice and PDF Intake Triage">
+            <span class="play-mark" aria-hidden="true"></span>
+            <span class="video-copy"><strong>Sample-data walkthrough</strong><span>Unlisted YouTube link placeholder:</span><code>&lt;UNLISTED_YOUTUBE_LINK_INVOICE_PDF_INTAKE&gt;</code></span>
+          </div>
+          <p class="result"><span>Sample run</span>6 sample items, 2 ready to post, 1 duplicate blocked, 1 price variance held, 2 need a clear copy or missing attachment.</p>
+        </article>
+
+        <article class="proof-card">
+          <div class="card-top">
+            <span class="card-num">07 / 07</span>
+            <span class="card-tag">Sample-data walkthrough</span>
+          </div>
+          <h3>Order Sync Retry &amp; Mismatch Audit</h3>
+          <p class="card-type">n8n + JavaScript code nodes</p>
+          <dl class="card-facts">
+            <div>
+              <dt>Problem solved</dt>
+              <dd>Classifies sync logs into recovered retries, real mismatches, refunds, blocks, and duplicate keys, then assigns one clear action per record.</dd>
+            </div>
+            <div>
+              <dt>Failure mode prevented</dt>
+              <dd>A recovered retry and a real mismatch look identical in sync logs, so 429 refunds, 422 over-refunds, and currency mismatches get lost.</dd>
+            </div>
+          </dl>
+          <button class="proof-shot" type="button" data-full="assets/order-sync-audit-proof.png" data-caption="Order Sync Retry &amp; Mismatch Audit - n8n incident triage table on seven sample records">
+            <img src="assets/order-sync-audit-proof.png" alt="n8n output table for Order Sync Retry and Mismatch Audit showing seven sample records with issue, retries, status, and action" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="zoom-hint">View full proof</span>
+          </button>
+          <div class="video-slot" data-video="ordersync" data-placeholder="&lt;UNLISTED_YOUTUBE_LINK_ORDER_SYNC_AUDIT&gt;" role="group" aria-label="Sample-data walkthrough video slot for Order Sync Retry and Mismatch Audit">
+            <span class="play-mark" aria-hidden="true"></span>
+            <span class="video-copy"><strong>Sample-data walkthrough</strong><span>Unlisted YouTube link placeholder:</span><code>&lt;UNLISTED_YOUTUBE_LINK_ORDER_SYNC_AUDIT&gt;</code></span>
+          </div>
+          <p class="result"><span>Sample run</span>7 sample records, 1 recovered, 3 mismatches flagged, 1 refund queued, 1 blocked, 1 duplicate ignored.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How I Work</p>
+        <h2 id="process-title">Clear milestones, tested builds, clean handover</h2>
+        <p>No vague retainers and no disappearing act. You know what is being built, what counts as done, and what you receive at the end.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num">STEP 01</span>
+          <h3>Scoped fixed milestone and acceptance criteria</h3>
+          <p>Before work starts, you get a one-page scope: inputs, outputs, failure cases, acceptance checks, fixed price, and delivery date. We agree on what "done" looks like in writing.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">STEP 02</span>
+          <h3>Tested build with error handling and retries</h3>
+          <p>I build in n8n, test on sample cases and then your test data, and add deduplication, retries with backoff, error alerts, and schema checks. You see the run output before sign-off.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">STEP 03</span>
+          <h3>Full n8n JSON, documentation, and walkthrough on approval</h3>
+          <p>After approval, you receive the complete workflow JSON, a written runbook, and a walkthrough video. Nothing is locked to my accounts and nothing is held back.</p>
+        </li>
+      </ol>
+      <p class="process-note"><strong>Payment and location, stated plainly:</strong> milestone payments or platform escrow (Upwork or Freelancer) are welcome. I work remotely from India (IST) and schedule overlap hours around your team.</p>
+    </div>
+  </section>
+
+  <section id="standards" aria-labelledby="standards-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Engineering Standards</p>
+        <h2 id="standards-title">What is inside every build</h2>
+        <p>Short, practical controls that keep an automation from failing quietly.</p>
+      </div>
+      <div class="standards-grid">
+        <div class="standard">
+          <h3>Deduplication and idempotency</h3>
+          <p>Duplicate webhooks, retries, and repeat payments are blocked by a stable key, not a guess.</p>
+        </div>
+        <div class="standard">
+          <h3>Retry and backoff</h3>
+          <p>Transient API failures retry on a schedule with a cap. Permanent errors stop and surface.</p>
+        </div>
+        <div class="standard">
+          <h3>Error alerts</h3>
+          <p>Failures post to email, Slack, or a queue with the record ID and the reason.</p>
+        </div>
+        <div class="standard">
+          <h3>Schema checks</h3>
+          <p>Every payload is validated before it reaches a CRM, sheet, or ledger.</p>
+        </div>
+        <div class="standard">
+          <h3>Webhook verification</h3>
+          <p>Shared secrets and signature checks reject spoofed or replayed requests.</p>
+        </div>
+        <div class="standard">
+          <h3>Clean documentation</h3>
+          <p>Runbook, credentials checklist, node map, test cases, and a walkthrough video.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="contact-box">
+        <div>
+          <p class="eyebrow">Start with one workflow</p>
+          <h2 id="contact-title">Send one workflow and the failure you want caught</h2>
+          <p>You get a fixed scope, price, timeline, and acceptance criteria in return. If the fit is wrong, I will say so before you spend anything.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:trijalgoel216@gmail.com?subject=Workflow%20scope%20request">Email Trijal</a>
+          <a class="btn" href="#proof">Review the proof first</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Trijal Goel | SovereignFlow AI | <a href="mailto:trijalgoel216@gmail.com">trijalgoel216@gmail.com</a></p>
+    <p><a href="#top">Back to top</a></p>
+    <p class="footer-fine">Sample-data walkthroughs only. No client data, no invented testimonials, no guaranteed outcomes. All work is scoped and quoted in writing before payment.</p>
+  </div>
+  <!-- Email switch: replace trijalgoel216@gmail.com with trijal@getsovereignflow.com only after MX, SPF, DKIM, and DMARC are verified for getsovereignflow.com. -->
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+  <div class="lightbox-bar">
+    <p id="lightbox-caption">Proof screenshot</p>
+    <button class="lightbox-close" type="button" id="lightbox-close">Close</button>
+  </div>
+  <img id="lightbox-img" src="" alt="">
+</dialog>
+
+<script>
+(function () {
+  "use strict";
+
+  var SF_VIDEO_URLS = {
+    playwright: "",
+    gtm: "",
+    missedcall: "",
+    voice: "",
+    class: "",
+    invoice: "",
+    ordersync: ""
+  };
+
+  function youtubeId(url) {
+    var m = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : "";
+  }
+
+  var slots = document.querySelectorAll(".video-slot");
+  for (var i = 0; i < slots.length; i++) {
+    (function (slot) {
+      var key = slot.getAttribute("data-video");
+      var url = (SF_VIDEO_URLS[key] || "").trim();
+      if (!url) return;
+      var id = youtubeId(url);
+      slot.textContent = "";
+      slot.classList.add("is-embed");
+      if (id) {
+        var frame = document.createElement("iframe");
+        frame.src = "https://www.youtube-nocookie.com/embed/" + id;
+        frame.title = "Sample-data walkthrough video";
+        frame.loading = "lazy";
+        frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        frame.allowFullscreen = true;
+        slot.appendChild(frame);
+      } else {
+        var link = document.createElement("a");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.className = "btn";
+        link.textContent = "Watch sample-data walkthrough";
+        frame = null;
+        slot.appendChild(link);
+      }
+    })(slots[i]);
+  }
+
+  var dialog = document.getElementById("lightbox");
+  var dialogImg = document.getElementById("lightbox-img");
+  var dialogCap = document.getElementById("lightbox-caption");
+  var closeBtn = document.getElementById("lightbox-close");
+  var shots = document.querySelectorAll(".proof-shot");
+
+  function closeLightbox() {
+    if (dialog.open) dialog.close();
+  }
+
+  for (var j = 0; j < shots.length; j++) {
+    shots[j].addEventListener("click", function () {
+      var img = this.querySelector("img");
+      dialogImg.src = this.getAttribute("data-full");
+      dialogImg.alt = img ? img.alt : "Proof screenshot";
+      dialogCap.textContent = this.getAttribute("data-caption") || "Proof screenshot";
+      if (typeof dialog.showModal === "function") {
+        dialog.showModal();
+      } else {
+        window.open(this.getAttribute("data-full"), "_blank", "noopener");
+      }
+    });
+  }
+
+  closeBtn.addEventListener("click", closeLightbox);
+  dialog.addEventListener("click", function (e) {
+    if (e.target === dialog) closeLightbox();
+  });
+})();
+</script>
+</body>
+</html>
